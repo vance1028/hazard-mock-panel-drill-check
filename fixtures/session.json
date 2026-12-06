@@ -1,0 +1,253 @@
+{
+  "parameters": {
+    "old": {
+      "res": [
+        320,
+        240
+      ],
+      "rotation": 0,
+      "oldVerified": [
+        "p0"
+      ],
+      "font": "large"
+    },
+    "new": {
+      "res": [
+        480,
+        320
+      ],
+      "rotation": 90
+    },
+    "frame": {
+      "one": 1,
+      "slot": [
+        20,
+        44
+      ],
+      "oldMins": 14,
+      "newMins": 16
+    },
+    "pickup": {
+      "at": 40,
+      "latest": 57
+    },
+    "bare": {
+      "minPx": 16,
+      "hitMinFraction": 0.9
+    },
+    "coach": {
+      "prior": [
+        "p0"
+      ],
+      "combinedAt": 40,
+      "latest": 57
+    },
+    "pageRequirements": {
+      "p1": {
+        "labels": [
+          "训练-开始",
+          "训练-确认"
+        ],
+        "touch": [
+          "begin",
+          "confirm"
+        ]
+      },
+      "p2": {
+        "labels": [
+          "识图"
+        ],
+        "touch": [
+          "view"
+        ]
+      }
+    },
+    "calibration": {
+      "rotationAreas": {
+        "old": [
+          320,
+          240
+        ],
+        "new": [
+          480,
+          320
+        ]
+      },
+      "requiresSameGeneration": true
+    }
+  },
+  "devices": [
+    {
+      "id": "old-screen",
+      "mode": "line",
+      "boot": 2,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "new-screen",
+      "mode": "binary",
+      "boot": 3,
+      "history": 6,
+      "receipts": 2
+    },
+    {
+      "id": "camera",
+      "mode": "udp",
+      "boot": 4,
+      "history": 7,
+      "receipts": 3
+    },
+    {
+      "id": "touch",
+      "mode": "line",
+      "boot": 5,
+      "history": 5,
+      "receipts": 1
+    },
+    {
+      "id": "coach",
+      "mode": "binary",
+      "boot": 6,
+      "history": 6,
+      "receipts": 2
+    }
+  ],
+  "events": [
+    [
+      3,
+      "old-screen",
+      "draw",
+      {
+        "panel": "a",
+        "boot": 7,
+        "sheet": "p0",
+        "content": "m9",
+        "rotation": 0,
+        "viewport": [
+          320,
+          240
+        ],
+        "actual": true
+      }
+    ],
+    [
+      6,
+      "camera",
+      "boxes",
+      {
+        "camera": "c1",
+        "sheet": "p0",
+        "frame": 11,
+        "regions": [
+          {
+            "label": "练习页",
+            "rect": [
+              10,
+              20,
+              68,
+              24
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      9,
+      "new-screen",
+      "draw",
+      {
+        "panel": "b",
+        "boot": 4,
+        "sheet": "p1",
+        "content": "m11",
+        "rotation": 90,
+        "viewport": [
+          480,
+          320
+        ],
+        "actual": false
+      }
+    ],
+    [
+      15,
+      "touch",
+      "tap",
+      {
+        "panel": "b",
+        "boot": 4,
+        "zone": "prev",
+        "x": 42,
+        "y": 30,
+        "actualSheet": "p0"
+      }
+    ],
+    [
+      19,
+      "coach",
+      "coach",
+      {
+        "hall": "a",
+        "claim": "l7",
+        "sheet": "p0",
+        "phase": "received"
+      }
+    ],
+    [
+      25,
+      "touch",
+      "tap",
+      {
+        "panel": "a",
+        "boot": 7,
+        "zone": "confirm",
+        "x": 74,
+        "y": 91,
+        "actualSheet": "p0"
+      }
+    ],
+    [
+      26,
+      "camera",
+      "boxes",
+      {
+        "camera": "c2",
+        "sheet": "p1",
+        "frame": 14,
+        "regions": [
+          {
+            "label": "训练-开始",
+            "rect": [
+              12,
+              34,
+              90,
+              22
+            ]
+          },
+          {
+            "label": "训练-确认",
+            "rect": [
+              160,
+              40,
+              90,
+              22
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      32,
+      "touch",
+      "tap",
+      {
+        "panel": "b",
+        "boot": 4,
+        "zone": "begin",
+        "x": 36,
+        "y": 47,
+        "actualSheet": "p1"
+      }
+    ]
+  ]
+}
